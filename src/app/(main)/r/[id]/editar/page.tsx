@@ -23,6 +23,7 @@ export default async function EditReviewPage({
       <PageTitle>{t("editTitle")}</PageTitle>
       <ReviewForm
         categoryId={review.category_id}
+        topic={review.topic}
         fields={parseFields(review.fields)}
         isPrivate={review.visibility === "private"}
         date={review.reviewed_on}

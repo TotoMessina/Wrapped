@@ -38,6 +38,7 @@ export default async function NewReviewPage({
         <ReviewForm
           key={category.id}
           categoryId={category.id}
+          topic={category.topic}
           fields={parseFields(category.fields)}
           isPrivate={category.visibility === "private"}
           date={today()}

@@ -9,27 +9,30 @@ import {
   type FormEvent,
 } from "react";
 import { saveReview } from "@/actions/reviews";
+import { suggestKind } from "@/config/suggest";
 import { toReviewJpeg } from "@/lib/compress-image";
 import type { CategoryField } from "@/lib/fields";
 import {
   BODY_MAX,
   FIELD_TEXT_MAX,
   IMAGES_MAX,
-  TITLE_MAX,
 } from "@/lib/validation";
 import { RatingInput } from "./stars";
+import { TitleField } from "./title-field";
 import { buttonClass, controlClass, Field, FormError } from "./ui";
 
 type Photo = { url: string; path?: string; file?: File };
 
 export function ReviewForm({
   categoryId,
+  topic,
   fields,
   isPrivate,
   date,
   review,
 }: {
   categoryId: string;
+  topic: string;
   fields: CategoryField[];
   isPrivate: boolean;
   date: string;
@@ -95,13 +98,7 @@ export function ReviewForm({
     <form method="post" onSubmit={submit} noValidate className="space-y-6">
       {review && <input type="hidden" name="id" value={review.id} />}
       <input type="hidden" name="categoryId" value={categoryId} />
-      <Field
-        label={t("title")}
-        name="title"
-        autoComplete="off"
-        maxLength={TITLE_MAX}
-        defaultValue={review?.title}
-      />
+      <TitleField kind={suggestKind(topic)} defaultValue={review?.title} />
       <RatingInput defaultValue={review?.rating} />
       <Field
         label={t("date")}

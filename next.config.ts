@@ -1,16 +1,17 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { OPEN_LIBRARY, WIKIPEDIA } from "./src/config/suggest";
 
 const isDev = process.env.NODE_ENV === "development";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
-// Solo se carga contenido propio y las fotos de Supabase.
+// Solo contenido propio, las fotos de Supabase y los catálogos de sugerencias.
 const contentPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: ${supabase}`.trim(),
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${WIKIPEDIA} ${OPEN_LIBRARY}${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
