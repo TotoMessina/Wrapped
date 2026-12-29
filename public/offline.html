@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sin conexión · Wrapped</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-content: center;
+        padding: 0 1.25rem;
+        text-align: center;
+        font-family: system-ui, sans-serif;
+        background: #fff;
+        color: #17151c;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+      }
+      p {
+        margin: 0.5rem 0 1.5rem;
+      }
+      a {
+        justify-self: center;
+        padding: 0.75rem 1.25rem;
+        border-radius: 0.75rem;
+        background: #17151c;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #121114;
+          color: #f5f4f7;
+        }
+        a {
+          background: #f5f4f7;
+          color: #121114;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Estás sin conexión</h1>
+    <p>Cuando vuelva internet, probá de nuevo.</p>
+    <!-- Sin destino: vuelve a pedir la misma página. -->
+    <a href="">Reintentar</a>
+  </body>
+</html>

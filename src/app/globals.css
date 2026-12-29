@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --surface: #f3f3f1;
+  --text: #17151c;
+  --muted: #67636f;
+  --line: #e2e1e4;
+  --danger: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121114;
+    --surface: #1f1d23;
+    --text: #f5f4f7;
+    --muted: #a8a4b0;
+    --line: #34313a;
+    --danger: #ff8a80;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+
+  /* Fijos en claro y oscuro */
+  --color-ink: #17151c;
+  --color-tomato: #d93a1e;
+  --color-violet: #6b3fe0;
+  --color-green: #2fc47c;
+  --color-yellow: #ffc928;
+  --color-pink: #ff8fc0;
+  --color-orange: #ff8a33;
+  --color-blue: #1f62e0;
+  --color-lime: #c3e63a;
+
+  /* Historias del Wrapped: terminan visibles aunque no haya animación. */
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-wipe: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  --animate-grow: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-story: story 6.5s linear;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--text);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes story {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
